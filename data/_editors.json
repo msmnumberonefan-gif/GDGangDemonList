@@ -1,57 +1,6 @@
 [
     {
         "role": "owner",
-        "name": "iRaily",
-        "link": "https://www.youtube.com/channel/UCM-QcWkSJ-mc_9g8s-AdZ4Q"
-    },
-    {
-        "role": "admin",
-        "name": "SupaX_",
-        "link": "https://www.youtube.com/channel/UCyMUc0STd5Vu5y1gFLdHtbQ"
-    },
-    {
-        "role": "admin",
-        "name": "attrixia",
-        "link": "https://www.youtube.com/channel/UCuIjp9tid4fAwzPkqXkvlOg"
-    },
-    {
-        "role": "helper",
-        "name": "hex",
-        "link": "https://www.youtube.com/channel/UCjtbb0De-o33CwRxucn-bCg"
-    },
-    {
-        "role": "helper",
-        "name": "Davine_007",
-        "link": "https://www.youtube.com/channel/UCdFZfQWXHkJkofMyorv0ccw"
-    },
-    {
-        "role": "helper",
-        "name": "KylashTheKiller",
-        "link": "https://www.youtube.com/c/KylashTheKiller"
-    },
-    {
-        "role": "trial",
-        "name": "TravelChimp",
-        "link": "https://youtube.com/channel/UC_iEmvCmkuJWqoRbGM49GOA"
-    },
-    {
-        "role": "trial",
-        "name": "Spaace",
-        "link": "https://youtube.com/channel/UCl8Vs23y-vKmP_-psFJd2pA"
-    },
-    {
-        "role": "dev",
-        "name": "Electro",
-        "link": "https://electrowo.tk/"
-    },
-    {
-        "role": "dev",
-        "name": "Prometheus",
-        "link": "https://www.youtube.com/c/PrometheusCoding/"
-    },
-    {
-        "role": "dev",
-        "name": "Emonadeo",
-        "link": "https://github.com/Emonadeo"
+        "name": "Zabliss",
+        "link": "https://www.youtube.com/@Zabliss"
     }
-]
