@@ -21,7 +21,7 @@ export default {
                     <span>{{ author }}</span>
                 </p>
             </template>
-            <template v-else-if="creators.length === 0">
+            <template v-else-if="extraCreators.length === 0">
                 <div class="type-title-sm">Creator</div>
                 <p class="type-body">
                     <span>{{ author }}</span>
@@ -34,9 +34,8 @@ export default {
             <template v-else>
                 <div class="type-title-sm">Creators</div>
                 <p class="type-body">
-                    <template v-for="(creator, index) in [author, ...creators]" :key="\`creator-\$\{creator\}\`">
-                        <span >{{ creator }}</span
-                        ><span v-if="index < creators.length">, </span>
+                    <template v-for="(creator, index) in allCreators" :key="\`creator-\${creator}-\${index}\`">
+                        <span>{{ creator }}</span><span v-if="index < allCreators.length - 1">, </span>
                     </template>
                 </p>
                 <div class="type-title-sm">Verifier</div>
@@ -48,8 +47,25 @@ export default {
     `,
 
     computed: {
+        extraCreators() {
+            const base = (this.author || '').trim().toLowerCase();
+            const seen = new Set();
+            return (this.creators || []).filter((c) => {
+                const name = (c || '').trim();
+                const key = name.toLowerCase();
+                if (!name || key === base || seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        },
+        allCreators() {
+            return this.author ? [this.author, ...this.extraCreators] : this.extraCreators;
+        },
         selfVerified() {
-            return this.author === this.verifier && this.creators.length === 0;
+            return (
+                (this.author || '').trim().toLowerCase() === (this.verifier || '').trim().toLowerCase() &&
+                this.extraCreators.length === 0
+            );
         },
     },
 };
