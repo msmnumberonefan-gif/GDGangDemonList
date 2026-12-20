@@ -1,0 +1,13 @@
+{
+  "id": 0,
+  "name": "Acu",
+  "author": "neigefeu",
+  "creators": ["neigefeu"],
+  "verifier": "neigefeu",
+  "verification": "https://www.youtube.com/watch?v=z6l74Mkoxm8&list=RDz6l74Mkoxm8&start_radio=1",
+  "percentToQualify": 100,
+  "password": "Free to Copy",
+  "records": [
+    { "user": "Zabliss", "link": "https://medal.tv/games/geometry-dash/clips/o1MzuQqa6IrxzDItb?invite=cr-MSxGelEsNzYxMTY4MTIy", "percent": 100, "hz": 280 }
+  ]
+}
