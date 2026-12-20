@@ -87,11 +87,11 @@ export default {
                     <div class="og">
                         <p class="type-label-md">Original List by <a href="https://me.redlimerl.com/" target="_blank">RedLime</a></p>
                     </div>
-                    <template v-if="editors">
+                    <template v-if="editors && editors.length > 0">
                         <h3>List Editors</h3>
                         <ol class="editors">
-                            <li v-for="editor in editors">
-                                <img :src="\`assets/\${roleIconMap[editor.role]}\${store.dark ? '-dark' : ''}.svg\`" :alt="editor.role">
+                            <li v-for="editor in editors" :key="editor.name">
+                                <img :src="\`assets/\${roleIconMap[editor.role] || 'crown'}\${store.dark ? '-dark' : ''}.svg\`" :alt="editor.role">
                                 <a v-if="editor.link" class="type-label-lg link" target="_blank" :href="editor.link">{{ editor.name }}</a>
                                 <p v-else>{{ editor.name }}</p>
                             </li>
@@ -134,13 +134,17 @@ export default {
     }),
     computed: {
         level() {
-            return this.list[this.selected][0];
+            return this.list?.[this.selected]?.[0] ?? null;
         },
     },
     async mounted() {
-        // Hide loading spinner
-        this.list = await fetchList();
-        this.editors = await fetchEditors();
+        const [listResult, editorsResult] = await Promise.all([
+            fetchList(),
+            fetchEditors(),
+        ]);
+
+        this.list = listResult;
+        this.editors = Array.isArray(editorsResult) ? editorsResult : [];
 
         // Error handling
         if (!this.list) {
@@ -151,11 +155,9 @@ export default {
             this.errors.push(
                 ...this.list
                     .filter(([_, err]) => err)
-                    .map(([_, err]) => {
-                        return `Failed to load level. (${err}.json)`;
-                    }),
+                    .map(([_, err]) => `Failed to load level. (${err}.json)`),
             );
-            if (!this.editors) {
+            if (!Array.isArray(editorsResult)) {
                 this.errors.push('Failed to load list editors.');
             }
         }
