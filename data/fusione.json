@@ -1,0 +1,13 @@
+{
+  "id": 0,
+  "name": "Fusione",
+  "author": "uan",
+  "creators": ["uan"],
+  "verifier": "ItzLoree",
+  "verification": "https://www.youtube.com/watch?v=k85nEyaajWI",
+  "percentToQualify": 100,
+  "password": "Free to Copy",
+  "records": [
+    { "user": "ViPrexDash78", "link": "", "percent": 100, "hz": 120 }
+  ]
+}
