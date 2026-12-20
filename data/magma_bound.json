@@ -1,0 +1,15 @@
+{
+  "id": 0,
+  "name": "Magma Bound",
+  "author": "ScorchVx",
+  "creators": ["ScorchVx"],
+  "verifier": "ScorchVx",
+  "verification": "https://www.youtube.com/watch?v=rbYGL36O1zc&list=RDrbYGL36O1zc&start_radio=1",
+  "percentToQualify": 100,
+  "password": "Free to Copy",
+  "records": [
+    { "user": "ViPrexDash78", "link": "", "percent": 100, "hz": 120 },
+    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },
+    { "user": "Misho", "link": "", "percent": 100, "hz": 120 }
+  ]
+}
