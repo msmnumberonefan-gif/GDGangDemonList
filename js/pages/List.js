@@ -41,7 +41,7 @@ export default {
                                     v-if="level && difficultyIcon(level, i + 1)"
                                     :src="difficultyIcon(level, i + 1)"
                                     :alt="level.difficulty || 'demon difficulty'"
-                                    style="width: 18px; height: 18px; object-fit: contain; margin-left: auto; flex-shrink: 0;"
+                                    style="width: 1.15em; height: 1.15em; object-fit: contain; margin-left: auto; flex-shrink: 0;"
                                 />
                             </button>
                         </td>
@@ -50,13 +50,13 @@ export default {
             </div>
             <div class="level-container">
                 <div class="level" v-if="level">
-                    <h1 style="display: flex; align-items: center; gap: 10px;">
+                    <h1 style="display: inline-flex; align-items: center; gap: 0.35em;">
                         <span>{{ level.name }}</span>
                         <img
                             v-if="difficultyIcon(level, selected + 1)"
                             :src="difficultyIcon(level, selected + 1)"
                             :alt="level.difficulty || 'demon difficulty'"
-                            style="width: 28px; height: 28px; object-fit: contain;"
+                            style="width: 1em; height: 1em; object-fit: contain;"
                         />
                     </h1>
                     <LevelAuthors :author="level.author" :creators="level.creators" :verifier="level.verifier"></LevelAuthors>
