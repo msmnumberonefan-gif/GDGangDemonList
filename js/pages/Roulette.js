@@ -54,7 +54,7 @@ export default {
                                 <p>{{ currentLevel.id }}</p>
                             </div>
                             <form class="actions" v-if="!givenUp">
-                                <input type="number" v-model="percentage" :placeholder="placeholder" :min="currentPercentage + 1" max=100>
+                                <input type="number" v-model="percentage" :placeholder="placeholder" :min="nextPercentage" max=100>
                                 <Btn @click.native.prevent="onDone">Done</Btn>
                                 <Btn @click.native.prevent="onGiveUp" style="background-color: #e91e63;">Give Up</Btn>
                             </form>
@@ -64,18 +64,18 @@ export default {
                             <h1>Results</h1>
                             <p>Number of levels: {{ progression.length }}</p>
                             <p>Highest percent: {{ currentPercentage }}%</p>
-                            <Btn v-if="currentPercentage < 99 && !hasCompleted" @click.native.prevent="showRemaining = true">Show remaining levels</Btn>
+                            <Btn v-if="currentPercentage < 100 && !hasCompleted" @click.native.prevent="showRemaining = true">Show remaining levels</Btn>
                         </div>
                         <!-- Remaining Levels -->
                         <template v-if="givenUp && showRemaining">
-                            <div class="level" v-for="(level, i) in levels.slice(progression.length + 1, levels.length - currentPercentage + progression.length)">
+                            <div class="level" v-for="(level, i) in remainingLevels">
                                 <a :href="level.video" target="_blank" class="video">
                                     <img :src="getThumbnailFromId(getYoutubeIdFromUrl(level.video))" alt="">
                                 </a>
                                 <div class="meta">
                                     <p>#{{ level.rank }}</p>
                                     <h2>{{ level.name }}</h2>
-                                    <p style="color: #d50000; font-weight: 700">{{ currentPercentage + 2 + i }}%</p>
+                                    <p style="color: #d50000; font-weight: 700">{{ Math.min(currentPercentage + 5 * (i + 1), 100) }}%</p>
                                 </div>
                             </div>
                         </template>
@@ -126,8 +126,11 @@ export default {
         currentPercentage() {
             return this.progression[this.progression.length - 1] || 0;
         },
+        nextPercentage() {
+            return Math.min(this.currentPercentage + 5, 100);
+        },
         placeholder() {
-            return `At least ${this.currentPercentage + 1}%`;
+            return `Need ${this.nextPercentage}%`;
         },
         hasCompleted() {
             return (
@@ -141,6 +144,17 @@ export default {
                 !this.givenUp &&
                 !this.hasCompleted
             );
+        },
+        remainingLevels() {
+            if (this.currentPercentage >= 100) {
+                return [];
+            }
+
+            const stepsLeft = Math.ceil((100 - this.currentPercentage) / 5);
+            const start = this.progression.length + 1;
+            const end = Math.min(start + stepsLeft - 1, this.levels.length);
+
+            return this.levels.slice(start, end);
         },
     },
     methods: {
@@ -197,10 +211,10 @@ export default {
             }
 
             if (
-                this.percentage <= this.currentPercentage ||
+                this.percentage < this.nextPercentage ||
                 this.percentage > 100
             ) {
-                this.showToast('Invalid percentage.');
+                this.showToast(`Need at least ${this.nextPercentage}%.`);
                 return;
             }
 
