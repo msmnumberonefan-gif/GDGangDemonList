@@ -90,9 +90,14 @@
     }
 
     .page-list .list-container {
-        max-height: 180px !important;
+        order: -1;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        max-height: 42vh !important;
+        min-height: 170px !important;
         padding-block: 0.5rem !important;
         overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
         border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
 
