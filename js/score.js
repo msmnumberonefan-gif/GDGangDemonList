@@ -7,29 +7,16 @@ const scale = 3;
  * Calculate the score awarded when having a certain percentage on a list level
  * @param {Number} rank Position on the list
  * @param {Number} percent Percentage of completion
- * @param {Number} minPercent Minimum percentage required
+ * @param {Number} _minPercent Unused (only 100% awards points)
  * @param {Number} totalLevels Number of levels in the points scale (default 20)
  * @returns {Number}
  */
-export function score(rank, percent, minPercent, totalLevels = 20) {
-    if (rank < 1 || rank > totalLevels) {
+export function score(rank, percent, _minPercent, totalLevels = 20) {
+    if (percent !== 100 || rank < 1 || rank > totalLevels) {
         return 0;
     }
 
-    const baseScore = (totalLevels + 1 - rank) * 5;
-
-    if (percent === 100) {
-        return round(baseScore);
-    }
-
-    if (percent < minPercent || percent > 100) {
-        return 0;
-    }
-
-    const scaled = baseScore * ((percent - (minPercent - 1)) / (100 - (minPercent - 1)));
-    const clamped = Math.max(0, scaled);
-
-    return round(clamped - clamped / 3);
+    return round((totalLevels + 1 - rank) * 5);
 }
 
 export function round(num) {
