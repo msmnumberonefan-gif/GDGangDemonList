@@ -1,0 +1,102 @@
+@media (max-width: 900px) {
+    html,
+    body,
+    #app,
+    main {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+        background-color: #111218;
+        box-sizing: border-box;
+    }
+
+    header {
+        flex-wrap: wrap;
+        height: auto;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        gap: 0.5rem;
+        box-sizing: border-box;
+    }
+
+    header .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.25rem;
+    }
+
+    header .nav__tab,
+    header .nav__actions,
+    header .nav__cta {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .page-list {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100%;
+    }
+
+    .page-list .list-container,
+    .page-list .level-container,
+    .page-list .meta-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+        height: auto !important;
+        max-height: none;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
+
+    .page-list .list-container {
+        max-height: 240px !important;
+        overflow-y: auto !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .page-list .level,
+    .page-list .meta {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 1rem !important;
+        box-sizing: border-box;
+    }
+
+    .page-list h1 {
+        font-size: 1.75rem !important;
+        word-break: break-word;
+    }
+
+    .page-list .video {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+    }
+
+    .page-roulette {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100%;
+    }
+
+    .page-roulette .sidebar,
+    .page-roulette .levels-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .page-feedback .feedback-card {
+        padding: 1.25rem;
+    }
+}
