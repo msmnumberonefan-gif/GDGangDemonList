@@ -34,7 +34,7 @@ export default {
             <section class="levels-container">
                 <div class="levels">
                     <template v-if="levels.length > 0">
-                        <!-- Completed Levels -->
+                        <!-- Completed / Skipped Levels -->
                         <div class="level" v-for="(level, i) in levels.slice(0, progression.length)">
                             <a :href="level.video" class="video">
                                 <img :src="getThumbnailFromId(getYoutubeIdFromUrl(level.video))" alt="">
@@ -42,7 +42,18 @@ export default {
                             <div class="meta">
                                 <p>#{{ level.rank }}</p>
                                 <h2>{{ level.name }}</h2>
-                                <p style="color: #00b54b; font-weight: 700">{{ progression[i] }}%</p>
+                                <p
+                                    v-if="progression[i] === 'skipped'"
+                                    style="color: #ff9800; font-weight: 700"
+                                >
+                                    Skipped
+                                </p>
+                                <p
+                                    v-else
+                                    style="color: #00b54b; font-weight: 700"
+                                >
+                                    {{ progression[i] }}%
+                                </p>
                             </div>
                         </div>
                         <!-- Current Level -->
@@ -99,7 +110,7 @@ export default {
     data: () => ({
         loading: false,
         levels: [],
-        progression: [], // list of percentages completed
+        progression: [], // list of percentages completed or 'skipped'
         skipsRemaining: MAX_SKIPS,
         percentage: undefined,
         givenUp: false,
@@ -134,7 +145,12 @@ export default {
             return this.levels[this.progression.length];
         },
         currentPercentage() {
-            return this.progression[this.progression.length - 1] || 0;
+            for (let i = this.progression.length - 1; i >= 0; i--) {
+                if (typeof this.progression[i] === 'number') {
+                    return this.progression[i];
+                }
+            }
+            return 0;
         },
         nextPercentage() {
             return Math.min((this.progression.length + 1) * 5, 100);
@@ -143,8 +159,9 @@ export default {
             return `Need ${this.nextPercentage}%`;
         },
         hasCompleted() {
+            const last = this.progression[this.progression.length - 1];
             return (
-                this.progression[this.progression.length - 1] >= 100 ||
+                (typeof last === 'number' && last >= 100) ||
                 this.progression.length === this.levels.length
             );
         },
@@ -239,15 +256,9 @@ export default {
                 return;
             }
 
-            this.levels.splice(this.progression.length, 1);
+            this.progression.push('skipped');
             this.skipsRemaining -= 1;
             this.percentage = undefined;
-
-            if (this.progression.length === this.levels.length) {
-                localStorage.removeItem('roulette');
-                this.showToast('No levels left in the roulette.');
-                return;
-            }
 
             this.save();
         },
