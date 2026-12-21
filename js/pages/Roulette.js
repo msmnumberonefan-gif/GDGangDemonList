@@ -67,4 +67,212 @@ export default {
                             <Btn v-if="currentPercentage < 99 && !hasCompleted" @click.native.prevent="showRemaining = true">Show remaining levels</Btn>
                         </div>
                         <!-- Remaining Levels -->
-                        <template
+                        <template v-if="givenUp && showRemaining">
+                            <div class="level" v-for="(level, i) in levels.slice(progression.length + 1, levels.length - currentPercentage + progression.length)">
+                                <a :href="level.video" target="_blank" class="video">
+                                    <img :src="getThumbnailFromId(getYoutubeIdFromUrl(level.video))" alt="">
+                                </a>
+                                <div class="meta">
+                                    <p>#{{ level.rank }}</p>
+                                    <h2>{{ level.name }}</h2>
+                                    <p style="color: #d50000; font-weight: 700">{{ currentPercentage + 2 + i }}%</p>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+            </section>
+            <div class="toasts-container">
+                <div class="toasts">
+                    <div v-for="toast in toasts" class="toast">
+                        <p>{{ toast }}</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    `,
+    data: () => ({
+        loading: false,
+        levels: [],
+        progression: [], // list of percentages completed
+        percentage: undefined,
+        givenUp: false,
+        showRemaining: false,
+        toasts: [],
+        fileInput: undefined,
+    }),
+    mounted() {
+        // Create File Input
+        this.fileInput = document.createElement('input');
+        this.fileInput.type = 'file';
+        this.fileInput.multiple = false;
+        this.fileInput.accept = '.json';
+        this.fileInput.addEventListener('change', this.onImportUpload);
+
+        // Load progress from local storage
+        const roulette = JSON.parse(localStorage.getItem('roulette'));
+
+        if (!roulette) {
+            return;
+        }
+
+        this.levels = roulette.levels;
+        this.progression = roulette.progression;
+    },
+    computed: {
+        currentLevel() {
+            return this.levels[this.progression.length];
+        },
+        currentPercentage() {
+            return this.progression[this.progression.length - 1] || 0;
+        },
+        placeholder() {
+            return `At least ${this.currentPercentage + 1}%`;
+        },
+        hasCompleted() {
+            return (
+                this.progression[this.progression.length - 1] >= 100 ||
+                this.progression.length === this.levels.length
+            );
+        },
+        isActive() {
+            return (
+                this.progression.length > 0 &&
+                !this.givenUp &&
+                !this.hasCompleted
+            );
+        },
+    },
+    methods: {
+        shuffle,
+        getThumbnailFromId,
+        getYoutubeIdFromUrl,
+        async onStart() {
+            if (this.isActive) {
+                this.showToast('Give up before starting a new roulette.');
+                return;
+            }
+
+            this.loading = true;
+
+            const fullList = await fetchList();
+
+            if (fullList.filter(([_, err]) => err).length > 0) {
+                this.loading = false;
+                this.showToast(
+                    'List is currently broken. Wait until it\'s fixed to start a roulette.',
+                );
+                return;
+            }
+
+            const fullListMapped = fullList.map(([lvl, _], i) => ({
+                rank: i + 1,
+                id: lvl.id,
+                name: lvl.name,
+                video: lvl.verification,
+            }));
+            const list = fullListMapped.slice(0, 75);
+
+            // random 100 levels
+            this.levels = shuffle(list).slice(0, 100);
+            this.showRemaining = false;
+            this.givenUp = false;
+            this.progression = [];
+            this.percentage = undefined;
+
+            this.loading = false;
+        },
+        save() {
+            localStorage.setItem(
+                'roulette',
+                JSON.stringify({
+                    levels: this.levels,
+                    progression: this.progression,
+                }),
+            );
+        },
+        onDone() {
+            if (!this.percentage) {
+                return;
+            }
+
+            if (
+                this.percentage <= this.currentPercentage ||
+                this.percentage > 100
+            ) {
+                this.showToast('Invalid percentage.');
+                return;
+            }
+
+            this.progression.push(this.percentage);
+            this.percentage = undefined;
+
+            this.save();
+        },
+        onGiveUp() {
+            this.givenUp = true;
+
+            // Save progress
+            localStorage.removeItem('roulette');
+        },
+        onImport() {
+            if (
+                this.isActive &&
+                !window.confirm('This will overwrite the currently running roulette. Continue?')
+            ) {
+                return;
+            }
+
+            this.fileInput.showPicker();
+        },
+        async onImportUpload() {
+            if (this.fileInput.files.length === 0) return;
+
+            const file = this.fileInput.files[0];
+
+            if (file.type !== 'application/json') {
+                this.showToast('Invalid file.');
+                return;
+            }
+
+            try {
+                const roulette = JSON.parse(await file.text());
+
+                if (!roulette.levels || !roulette.progression) {
+                    this.showToast('Invalid file.');
+                    return;
+                }
+
+                this.levels = roulette.levels;
+                this.progression = roulette.progression;
+                this.save();
+                this.givenUp = false;
+                this.showRemaining = false;
+                this.percentage = undefined;
+            } catch {
+                this.showToast('Invalid file.');
+                return;
+            }
+        },
+        onExport() {
+            const file = new Blob(
+                [JSON.stringify({
+                    levels: this.levels,
+                    progression: this.progression,
+                })],
+                { type: 'application/json' },
+            );
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(file);
+            a.download = 'tsl_roulette';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        },
+        showToast(msg) {
+            this.toasts.push(msg);
+            setTimeout(() => {
+                this.toasts.shift();
+            }, 3000);
+        },
+    },
+};
