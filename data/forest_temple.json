@@ -8,7 +8,7 @@
   "percentToQualify": 75,
   "password": "Free to Copy",
   "records": [
-    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 }
+    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },
     { "user": "foxyvr545", "link": "", "percent": 100, "hz": 240 }
   ]
 }
