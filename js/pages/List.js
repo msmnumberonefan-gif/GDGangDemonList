@@ -193,9 +193,15 @@ export default {
                 return difficultyIconMap[explicit];
             }
 
-            if (rank <= 5) return difficultyIconMap.extreme;
-            if (rank <= 15) return difficultyIconMap.insane;
-            return difficultyIconMap.hard;
+            if ((level?.name || '').trim().toLowerCase() === 'fusion') {
+                return difficultyIconMap.hard;
+            }
+
+            if (rank <= 5) {
+                return difficultyIconMap.extreme;
+            }
+
+            return difficultyIconMap.insane;
         },
     },
 };
