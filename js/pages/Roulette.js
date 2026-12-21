@@ -4,6 +4,8 @@ import { getThumbnailFromId, getYoutubeIdFromUrl, shuffle } from '../util.js';
 import Spinner from '../components/Spinner.js';
 import Btn from '../components/Btn.js';
 
+const MAX_SKIPS = 7;
+
 export default {
     components: { Spinner, Btn },
     template: `
@@ -56,6 +58,9 @@ export default {
                             <form class="actions" v-if="!givenUp">
                                 <input type="number" v-model="percentage" :placeholder="placeholder" :min="nextPercentage" max=100>
                                 <Btn @click.native.prevent="onDone">Done</Btn>
+                                <Btn v-if="skipsRemaining > 0" @click.native.prevent="onSkip" style="background-color: #ff9800;">
+                                    Skip ({{ skipsRemaining }})
+                                </Btn>
                                 <Btn @click.native.prevent="onGiveUp" style="background-color: #e91e63;">Give Up</Btn>
                             </form>
                         </div>
@@ -95,6 +100,7 @@ export default {
         loading: false,
         levels: [],
         progression: [], // list of percentages completed
+        skipsRemaining: MAX_SKIPS,
         percentage: undefined,
         givenUp: false,
         showRemaining: false,
@@ -118,6 +124,10 @@ export default {
 
         this.levels = roulette.levels;
         this.progression = roulette.progression;
+        this.skipsRemaining =
+            typeof roulette.skipsRemaining === 'number'
+                ? Math.max(0, Math.min(MAX_SKIPS, roulette.skipsRemaining))
+                : MAX_SKIPS;
     },
     computed: {
         currentLevel() {
@@ -191,6 +201,7 @@ export default {
             this.showRemaining = false;
             this.givenUp = false;
             this.progression = [];
+            this.skipsRemaining = MAX_SKIPS;
             this.percentage = undefined;
 
             this.loading = false;
@@ -201,6 +212,7 @@ export default {
                 JSON.stringify({
                     levels: this.levels,
                     progression: this.progression,
+                    skipsRemaining: this.skipsRemaining,
                 }),
             );
         },
@@ -219,6 +231,23 @@ export default {
 
             this.progression.push(this.percentage);
             this.percentage = undefined;
+
+            this.save();
+        },
+        onSkip() {
+            if (this.skipsRemaining <= 0 || this.hasCompleted || this.givenUp) {
+                return;
+            }
+
+            this.levels.splice(this.progression.length, 1);
+            this.skipsRemaining -= 1;
+            this.percentage = undefined;
+
+            if (this.progression.length === this.levels.length) {
+                localStorage.removeItem('roulette');
+                this.showToast('No levels left in the roulette.');
+                return;
+            }
 
             this.save();
         },
@@ -258,6 +287,10 @@ export default {
 
                 this.levels = roulette.levels;
                 this.progression = roulette.progression;
+                this.skipsRemaining =
+                    typeof roulette.skipsRemaining === 'number'
+                        ? Math.max(0, Math.min(MAX_SKIPS, roulette.skipsRemaining))
+                        : MAX_SKIPS;
                 this.save();
                 this.givenUp = false;
                 this.showRemaining = false;
@@ -272,6 +305,7 @@ export default {
                 [JSON.stringify({
                     levels: this.levels,
                     progression: this.progression,
+                    skipsRemaining: this.skipsRemaining,
                 })],
                 { type: 'application/json' },
             );
