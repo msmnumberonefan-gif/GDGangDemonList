@@ -14,6 +14,12 @@ const roleIconMap = {
     trial: 'user-lock',
 };
 
+const difficultyIconMap = {
+    extreme: 'assets/extreme.png',
+    insane: 'assets/insane.png',
+    hard: 'assets/hard.png',
+};
+
 export default {
     components: { Spinner, LevelAuthors },
     template: `
@@ -29,8 +35,14 @@ export default {
                             <p v-else class="type-label-lg">Legacy</p>
                         </td>
                         <td class="level" :class="{ 'active': selected == i, 'error': !level }">
-                            <button @click="selected = i">
+                            <button @click="selected = i" style="display: flex; align-items: center; gap: 8px; width: 100%;">
                                 <span class="type-label-lg">{{ level?.name || \`Error (\${err}.json)\` }}</span>
+                                <img
+                                    v-if="level && difficultyIcon(level, i + 1)"
+                                    :src="difficultyIcon(level, i + 1)"
+                                    :alt="level.difficulty || 'demon difficulty'"
+                                    style="width: 18px; height: 18px; object-fit: contain; margin-left: auto; flex-shrink: 0;"
+                                />
                             </button>
                         </td>
                     </tr>
@@ -38,7 +50,15 @@ export default {
             </div>
             <div class="level-container">
                 <div class="level" v-if="level">
-                    <h1>{{ level.name }}</h1>
+                    <h1 style="display: flex; align-items: center; gap: 10px;">
+                        <span>{{ level.name }}</span>
+                        <img
+                            v-if="difficultyIcon(level, selected + 1)"
+                            :src="difficultyIcon(level, selected + 1)"
+                            :alt="level.difficulty || 'demon difficulty'"
+                            style="width: 28px; height: 28px; object-fit: contain;"
+                        />
+                    </h1>
                     <LevelAuthors :author="level.author" :creators="level.creators" :verifier="level.verifier"></LevelAuthors>
                     <iframe class="video" :src="embed(level.verification)" frameborder="0"></iframe>
                     <ul class="stats">
@@ -167,5 +187,15 @@ export default {
     methods: {
         embed,
         score,
+        difficultyIcon(level, rank) {
+            const explicit = (level?.difficulty || '').toLowerCase();
+            if (difficultyIconMap[explicit]) {
+                return difficultyIconMap[explicit];
+            }
+
+            if (rank <= 5) return difficultyIconMap.extreme;
+            if (rank <= 15) return difficultyIconMap.insane;
+            return difficultyIconMap.hard;
+        },
     },
 };
