@@ -5,7 +5,7 @@
   "creators": ["riot"],
   "verifier": "riot",
   "verification": "https://www.youtube.com/watch?v=twTw4fjT0ik&time_continue=17&source_ve_path=NzY3NTg&embeds_referring_euri=https%3A%2F%2Faredl.net%2F&embeds_referring_origin=https%3A%2F%2Faredl.net",
-  "percentToQualify": 100,
+  "percentToQualify": 75,
   "password": "Free to Copy",
   "records": [
     { "user": "Zabliss", "link": "https://medal.tv/games/geometry-dash/clips/nLM8xYzZXa65mpqce?invite=cr-MSxwTjcsNzYxMTY4MTIy", "percent": 100, "hz": 280 }
