@@ -49,6 +49,23 @@ export default {
                 </table>
             </div>
             <div class="level-container">
+                <div class="mobile-level-picker" v-if="list && list.length">
+                    <label for="mobile-demon-select">Jump to level:</label>
+                    <select
+                        id="mobile-demon-select"
+                        :value="selected"
+                        @change="selected = Number($event.target.value)"
+                    >
+                        <option
+                            v-for="([level, err], i) in list"
+                            :key="i"
+                            :value="i"
+                            :disabled="!level"
+                        >
+                            #{{ i + 1 }} — {{ level?.name || \`Error (\${err}.json)\` }}
+                        </option>
+                    </select>
+                </div>
                 <div class="level" v-if="level">
                     <h1 style="display: inline-flex; align-items: center; gap: 0.35em;">
                         <span>{{ level.name }}</span>
