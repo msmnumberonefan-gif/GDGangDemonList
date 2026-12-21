@@ -25,13 +25,18 @@
         box-sizing: border-box;
     }
 
+    header .logo {
+        flex-shrink: 0;
+    }
+
     header .nav {
         display: flex !important;
         flex-wrap: nowrap !important;
         align-items: center;
         width: 100% !important;
         min-width: 0 !important;
-        column-gap: 0.5rem !important;
+        column-gap: 0.25rem !important;
+        padding-bottom: 2px;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
@@ -48,9 +53,20 @@
         white-space: nowrap;
     }
 
+    header .nav .nav__tab {
+        padding-inline: 0.4rem !important;
+        font-size: 0.9rem;
+    }
+
+    header .nav .nav__actions .nav__icon {
+        width: 2.25rem !important;
+        height: 2.25rem !important;
+    }
+
     header .nav .nav__actions .nav__cta {
         margin-left: 0.25rem !important;
-        padding: 0.5rem 0.75rem !important;
+        padding: 0.4rem 0.65rem !important;
+        font-size: 0.85rem;
     }
 
     .page-list {
@@ -74,13 +90,18 @@
     }
 
     .page-list .list-container {
-        max-height: 240px !important;
+        max-height: 180px !important;
+        padding-block: 0.5rem !important;
         overflow-y: auto !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .page-list .list {
         width: 100%;
+    }
+
+    .page-list .list .level button {
+        padding: 0.65rem 0.85rem !important;
     }
 
     .page-list .level-container .level {
