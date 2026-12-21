@@ -52,14 +52,23 @@ export default {
                     margin: 0 auto;
                     padding: 2rem;
                     border-radius: 12px;
-                    background: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.12);
+                    background: #ffffff;
+                    border: 1.5px solid #cbd5e1;
+                    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
                     box-sizing: border-box;
                 }
+                .page-feedback.dark .feedback-card {
+                    background: rgba(255, 255, 255, 0.04);
+                    border: 1px solid rgba(255, 255, 255, 0.14);
+                    box-shadow: none;
+                }
                 .page-feedback .feedback-subtitle {
-                    color: #aaa;
+                    color: #525866;
                     margin-top: 0.35rem;
                     margin-bottom: 1.5rem;
+                }
+                .page-feedback.dark .feedback-subtitle {
+                    color: #aaa;
                 }
                 .page-feedback .feedback-form {
                     display: flex;
@@ -78,10 +87,17 @@ export default {
                     box-sizing: border-box;
                     padding: 0.7rem 0.85rem;
                     border-radius: 8px;
+                    border: 1px solid #94a3b8;
+                    background: #f8fafc;
+                    color: #0f172a;
+                    font: inherit;
+                }
+                .page-feedback.dark input,
+                .page-feedback.dark select,
+                .page-feedback.dark textarea {
                     border: 1px solid rgba(255, 255, 255, 0.2);
                     background: #1b1c22;
                     color: #fff;
-                    font: inherit;
                 }
                 .page-feedback textarea {
                     resize: vertical;
