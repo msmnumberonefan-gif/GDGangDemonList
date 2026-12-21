@@ -5,7 +5,7 @@
   "creators": ["Zobros"],
   "verifier": "Zobros",
   "verification": "https://www.youtube.com/watch?v=0-UrcvnqX60",
-  "percentToQualify": 100,
+  "percentToQualify": 75,
   "password": "Free to Copy",
   "records": [
     { "user": "foxyvr545", "link": "", "percent": 100, "hz": 240 }
