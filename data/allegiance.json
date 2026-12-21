@@ -5,7 +5,7 @@
   "creators": ["nikroplays"],
   "verifier": "EndLevel",
   "verification": "https://www.youtube.com/watch?v=wzutYMNXr-Y&list=RDwzutYMNXr-Y&start_radio=1",
-  "percentToQualify": 100,
+  "percentToQualify": 75,
   "password": "Free to Copy",
   "records": [
     { "user": "Zabliss", "link": "https://medal.tv/games/geometry-dash/clips/nLM8xYzZXa65mpqce?invite=cr-MSxtQlcsNzYxMTY4MTIy", "percent": 100, "hz": 280 }
