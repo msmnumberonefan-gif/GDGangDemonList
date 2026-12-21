@@ -41,7 +41,7 @@ export default {
                                     v-if="level && difficultyIcon(level, i + 1)"
                                     :src="difficultyIcon(level, i + 1)"
                                     :alt="level.difficulty || 'demon difficulty'"
-                                    style="width: 1.15em; height: 1.15em; object-fit: contain; margin-left: auto; flex-shrink: 0;"
+                                    style="width: 1.55em; height: 1.55em; object-fit: contain; margin-left: auto; flex-shrink: 0;"
                                 />
                             </button>
                         </td>
