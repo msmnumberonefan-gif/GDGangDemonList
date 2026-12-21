@@ -3,43 +3,61 @@
     body,
     #app,
     main {
-        width: 100%;
-        max-width: 100vw;
-        overflow-x: hidden;
-        background-color: #111218;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
         box-sizing: border-box;
     }
 
+    body,
+    #app,
+    main.dark {
+        background-color: #111218;
+    }
+
     header {
-        flex-wrap: wrap;
-        height: auto;
-        width: 100%;
-        padding: 0.5rem 0.75rem;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        height: auto !important;
+        width: 100% !important;
+        padding: 0.5rem 0.75rem !important;
         gap: 0.5rem;
         box-sizing: border-box;
     }
 
     header .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        width: 100%;
-        min-width: 0;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        width: 100% !important;
+        min-width: 0 !important;
+        column-gap: 0.5rem !important;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        gap: 0.25rem;
     }
 
-    header .nav__tab,
-    header .nav__actions,
-    header .nav__cta {
+    header .nav .nav__actions {
+        flex: 0 0 auto !important;
+        margin-left: auto;
+    }
+
+    header .nav .nav__tab,
+    header .nav .nav__actions .nav__icon,
+    header .nav .nav__actions .nav__cta {
         flex-shrink: 0;
         white-space: nowrap;
+    }
+
+    header .nav .nav__actions .nav__cta {
+        margin-left: 0.25rem !important;
+        padding: 0.5rem 0.75rem !important;
     }
 
     .page-list {
         display: flex !important;
         flex-direction: column !important;
-        width: 100%;
+        grid-template-columns: none !important;
+        width: 100% !important;
     }
 
     .page-list .list-container,
@@ -48,9 +66,9 @@
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        flex: none !important;
+        padding-inline: 1rem !important;
+        padding-block: 1rem !important;
         height: auto !important;
-        max-height: none;
         overflow: visible !important;
         box-sizing: border-box;
     }
@@ -61,31 +79,47 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .page-list .level,
-    .page-list .meta {
+    .page-list .list {
+        width: 100%;
+    }
+
+    .page-list .level-container .level {
         width: 100% !important;
         max-width: 100% !important;
-        min-width: 0 !important;
-        padding: 1rem !important;
+        padding-right: 0 !important;
+        gap: 1.25rem !important;
         box-sizing: border-box;
     }
 
-    .page-list h1 {
-        font-size: 1.75rem !important;
-        word-break: break-word;
-    }
-
-    .page-list .video {
+    .page-list .level-container .level .video {
         width: 100% !important;
-        max-width: 100% !important;
         height: auto !important;
         aspect-ratio: 16 / 9;
+    }
+
+    .page-list .level-container .level .stats {
+        flex-wrap: wrap;
+        gap: 1rem !important;
+    }
+
+    .page-list .level-container .level .records {
+        table-layout: auto !important;
+        width: 100%;
+    }
+
+    .page-list .level-container .level .records tr td:not(:last-child) {
+        padding-right: 0.5rem !important;
+    }
+
+    .page-list .meta-container {
+        padding-right: 1rem !important;
     }
 
     .page-roulette {
         display: flex !important;
         flex-direction: column !important;
-        width: 100%;
+        grid-template-columns: none !important;
+        width: 100% !important;
     }
 
     .page-roulette .sidebar,
@@ -94,9 +128,5 @@
         max-width: 100% !important;
         min-width: 0 !important;
         box-sizing: border-box;
-    }
-
-    .page-feedback .feedback-card {
-        padding: 1.25rem;
     }
 }
