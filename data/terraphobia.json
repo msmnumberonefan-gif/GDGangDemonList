@@ -5,7 +5,7 @@
   "creators": ["Jakalope"],
   "verifier": "Jakalope",
   "verification": "https://www.youtube.com/watch?v=R-lqRfqLjUs&list=RDR-lqRfqLjUs&start_radio=1",
-  "percentToQualify": 100,
+  "percentToQualify": 75,
   "password": "Free to Copy",
   "records": [
     { "user": "ViPrexDash78", "link": "", "percent": 100, "hz": 120 }
