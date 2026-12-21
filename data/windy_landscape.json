@@ -5,7 +5,7 @@
   "creators": ["WOOGI1411"],
   "verifier": "WOOGI1411",
   "verification": "https://www.youtube.com/watch?v=3evF6Ni6xdA",
-  "percentToQualify": 100,
+  "percentToQualify": 75,
   "password": "Free to Copy",
   "records": [
     { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },
