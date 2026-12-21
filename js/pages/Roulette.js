@@ -64,7 +64,7 @@ export default {
                             <h1>Results</h1>
                             <p>Number of levels: {{ progression.length }}</p>
                             <p>Highest percent: {{ currentPercentage }}%</p>
-                            <Btn v-if="currentPercentage < 100 && !hasCompleted" @click.native.prevent="showRemaining = true">Show remaining levels</Btn>
+                            <Btn v-if="nextPercentage < 100 && !hasCompleted" @click.native.prevent="showRemaining = true">Show remaining levels</Btn>
                         </div>
                         <!-- Remaining Levels -->
                         <template v-if="givenUp && showRemaining">
@@ -75,7 +75,7 @@ export default {
                                 <div class="meta">
                                     <p>#{{ level.rank }}</p>
                                     <h2>{{ level.name }}</h2>
-                                    <p style="color: #d50000; font-weight: 700">{{ Math.min(currentPercentage + 5 * (i + 1), 100) }}%</p>
+                                    <p style="color: #d50000; font-weight: 700">{{ Math.min((progression.length + i + 2) * 5, 100) }}%</p>
                                 </div>
                             </div>
                         </template>
@@ -127,7 +127,7 @@ export default {
             return this.progression[this.progression.length - 1] || 0;
         },
         nextPercentage() {
-            return Math.min(this.currentPercentage + 5, 100);
+            return Math.min((this.progression.length + 1) * 5, 100);
         },
         placeholder() {
             return `Need ${this.nextPercentage}%`;
@@ -146,15 +146,14 @@ export default {
             );
         },
         remainingLevels() {
-            if (this.currentPercentage >= 100) {
+            const start = this.progression.length + 1;
+            const totalSteps = Math.min(20, this.levels.length);
+
+            if (start >= totalSteps) {
                 return [];
             }
 
-            const stepsLeft = Math.ceil((100 - this.currentPercentage) / 5);
-            const start = this.progression.length + 1;
-            const end = Math.min(start + stepsLeft - 1, this.levels.length);
-
-            return this.levels.slice(start, end);
+            return this.levels.slice(start, totalSteps);
         },
     },
     methods: {
