@@ -6,6 +6,8 @@ import { fetchEditors, fetchList } from '../content.js';
 import Spinner from '../components/Spinner.js';
 import LevelAuthors from '../components/List/LevelAuthors.js';
 
+const LIST_SIZE = 34;
+
 const roleIconMap = {
     owner: 'crown',
     admin: 'user-gear',
@@ -31,7 +33,7 @@ export default {
                 <table class="list" v-if="list">
                     <tr v-for="([level, err], i) in list">
                         <td class="rank">
-                            <p v-if="i + 1 <= 150" class="type-label-lg">#{{ i + 1 }}</p>
+                            <p v-if="i + 1 <= ${LIST_SIZE}" class="type-label-lg">#{{ i + 1 }}</p>
                             <p v-else class="type-label-lg">Legacy</p>
                         </td>
                         <td class="level" :class="{ 'active': selected == i, 'error': !level }">
@@ -93,7 +95,7 @@ export default {
                         </li>
                     </ul>
                     <h2>Records</h2>
-                    <p v-if="selected + 1 <= 150"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
+                    <p v-if="selected + 1 <= ${LIST_SIZE}"><strong>100%</strong> required for points (<strong>{{ level.percentToQualify }}%</strong> to list a run)</p>
                     <p v-else>This level does not accept new records.</p>
                     <table class="records">
                         <tr v-for="record in level.records" class="record">
@@ -208,10 +210,6 @@ export default {
             const explicit = (level?.difficulty || '').toLowerCase();
             if (difficultyIconMap[explicit]) {
                 return difficultyIconMap[explicit];
-            }
-
-            if ((level?.name || '').trim().toLowerCase() === 'fusion') {
-                return difficultyIconMap.hard;
             }
 
             if (rank <= 5) {
