@@ -1,0 +1,16 @@
+{
+  "id": 40945673,
+  "name": "CraZy",
+  "author": "DavJT",
+  "creators": ["DavJT"],
+  "verifier": "DavJT",
+  "verification": "https://www.youtube.com/watch?v=UH5a_N8zEPc",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "difficulty": "hard",
+  "records": [
+    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },   
+    { "user": "Misho", "link":"", "percent": 100,"hz":120 },
+    { "user": "Instotrix", "link":"", "percent": 100,"hz":240 }
+  ]
+}
