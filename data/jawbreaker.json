@@ -1,0 +1,15 @@
+{
+  "id": 11402965,
+  "name": "Jawbreaker",
+  "author": "ZenticAlpha",
+  "creators": ["ZenticAlpha"],
+  "verifier": "ZenticAlpha",
+  "verification": "https://youtu.be/7lsLVVujIvg?si=eevN6rUsKXoz7D-u",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "records": [
+    { "user": "foxyvr545", "link": "", "percent": 100, "hz": 60 },
+    { "user": "ViPrexDash78", "link": "", "percent": 100, "hz": 120 },
+    { "user": "Zabliss", "link": "", "percent": 89, "hz": 280 }
+  ]
+}
