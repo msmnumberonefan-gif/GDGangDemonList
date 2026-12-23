@@ -1,0 +1,14 @@
+{
+  "id": 38445559,
+  "name": "ThermoDynamix",
+  "author": "flash",
+  "creators": ["flash"],
+  "verifier": "hydro",
+  "verification": "https://www.youtube.com/watch?v=IV5NNJ-CURY",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "difficulty": "hard",
+  "records": [
+    { "user": "ViPrexDash78", "link": "", "percent": 100, "hz": 120 }
+  ]
+}
