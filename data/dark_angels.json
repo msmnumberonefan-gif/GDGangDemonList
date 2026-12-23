@@ -1,0 +1,14 @@
+{
+  "id": 15263276,
+  "name": "Dark Angels",
+  "author": "GdTheTactiq",
+  "creators": ["GdTheTactiq"],
+  "verifier": "GdTheTactiq",
+  "verification": "https://www.youtube.com/watch?v=kTwB_j8pFD8",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "difficulty": "hard",
+  "records": [
+    { "user": "ViPrexDash78", "link":"", "percent": 100,"hz":120 }
+  ]
+}
