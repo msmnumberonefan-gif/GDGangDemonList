@@ -7,6 +7,7 @@
   "verification": "http://youtube.com/watch?v=yLPPywfm964",
   "percentToQualify": 75,
   "password": "Free to Copy",
+  "difficulty": "hard",
   "records": [
     { "user": "ViPrexDash78", "link": "", "percent": 100, "hz": 120 }
   ]
