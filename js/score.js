@@ -8,10 +8,10 @@ const scale = 3;
  * @param {Number} rank Position on the list
  * @param {Number} percent Percentage of completion
  * @param {Number} _minPercent Unused (only 100% awards points)
- * @param {Number} totalLevels Number of levels in the points scale (default 20)
+ * @param {Number} totalLevels Number of levels in the points scale (default 34)
  * @returns {Number}
  */
-export function score(rank, percent, _minPercent, totalLevels = 20) {
+export function score(rank, percent, _minPercent, totalLevels = 34) {
     if (percent !== 100 || rank < 1 || rank > totalLevels) {
         return 0;
     }
