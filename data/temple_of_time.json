@@ -1,6 +1,6 @@
 {
   "id": 68408784,
-  "name": "Troll Madness",
+  "name": "Temple Of Time",
   "author": "DavJT",
   "creators": ["DavJT"],
   "verifier": "DavJT",
@@ -9,6 +9,6 @@
   "password": "Free to Copy",
   "difficulty": "hard",
   "records": [
-    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },   
+    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 }
   ]
 }
