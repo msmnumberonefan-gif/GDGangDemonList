@@ -1,0 +1,16 @@
+{
+  "id": 114532158,
+  "name": "Troll Madness",
+  "author": "Zyphur",
+  "creators": ["Zyphur"],
+  "verifier": "Zyphur",
+  "verification": "https://youtu.be/zK3c_RDr-88?si=6JCSs2jyLqr_Pe83",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "records": [
+    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },   
+    { "user": "Dav1dosGD", "link": "", "percent": 100, "hz": 165 },
+    {"user": "mishovazov", "link":"","precent":100,"hz":120 },
+    {"user": "ViPrexDash78", "link":"","precent":100,"hz":120 }
+  ]
+}
