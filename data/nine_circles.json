@@ -1,1 +1,19 @@
-
+{
+  "id": 4284013,
+  "name": "Nine Circles",
+  "author": "Zobros",
+  "creators": ["Zobros"],
+  "verifier": "Zobros",
+  "verification": "https://www.youtube.com/watch?v=4WCgpSYz-ug",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "difficulty": "hard",
+  "records": [
+    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },   
+    { "user": "Insotrix", "link": "", "percent": 100, "hz": 240 },
+    { "user": "Misho", "link":"", "percent": 100,"hz":120 },
+    { "user": "ViPrexDash78", "link":"", "percent": 100,"hz":120 }
+    { "user": "shxrk0z", "link": "", "percent": 100, "hz": 75 },
+    { "user": "Dav1dosGD", "link": "", "percent": 87, "hz": 165 }
+  ]
+}
