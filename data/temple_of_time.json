@@ -1,1 +1,14 @@
-
+{
+  "id": 68408784,
+  "name": "Troll Madness",
+  "author": "DavJT",
+  "creators": ["DavJT"],
+  "verifier": "DavJT",
+  "verification": "https://www.youtube.com/watch?v=p_mXSXyp61k&list=RDp_mXSXyp61k&start_radio=1",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "difficulty": "hard",
+  "records": [
+    { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },   
+  ]
+}
