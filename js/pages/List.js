@@ -6,8 +6,6 @@ import { fetchEditors, fetchList } from '../content.js';
 import Spinner from '../components/Spinner.js';
 import LevelAuthors from '../components/List/LevelAuthors.js';
 
-const LIST_SIZE = 34;
-
 const roleIconMap = {
     owner: 'crown',
     admin: 'user-gear',
@@ -33,8 +31,7 @@ export default {
                 <table class="list" v-if="list">
                     <tr v-for="([level, err], i) in list">
                         <td class="rank">
-                            <p v-if="i + 1 <= ${LIST_SIZE}" class="type-label-lg">#{{ i + 1 }}</p>
-                            <p v-else class="type-label-lg">Legacy</p>
+                            <p class="type-label-lg">#{{ i + 1 }}</p>
                         </td>
                         <td class="level" :class="{ 'active': selected == i, 'error': !level }">
                             <button @click="selected = i" style="display: flex; align-items: center; gap: 8px; width: 100%;">
@@ -95,8 +92,7 @@ export default {
                         </li>
                     </ul>
                     <h2>Records</h2>
-                    <p v-if="selected + 1 <= ${LIST_SIZE}"><strong>100%</strong> required for points (<strong>{{ level.percentToQualify }}%</strong> to list a run)</p>
-                    <p v-else>This level does not accept new records.</p>
+                    <p><strong>100%</strong> required for points (<strong>{{ level.percentToQualify }}%</strong> to list a run)</p>
                     <table class="records">
                         <tr v-for="record in level.records" class="record">
                             <td class="percent">
