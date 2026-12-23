@@ -1,1 +1,13 @@
-
+{
+  "id": 111301082,
+  "name": "Fusion",
+  "author": "Manix648",
+  "creators": ["Manix648"],
+  "verifier": "Manix 648",
+  "verification": "https://www.youtube.com/watch?v=pe7WKQtq4RI",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "records": [
+    { "user": "ViPrexDash78", "link": "", "percent": 100, "hz": 120 }
+  ]
+}
