@@ -48,7 +48,11 @@ export async function fetchEditors() {
 
 export async function fetchLeaderboard() {
     const list = await fetchList();
+    if (!Array.isArray(list)) {
+        return [[], ['_list']];
+    }
 
+    const totalLevels = list.length;
     const scoreMap = {};
     const errs = [];
     list.forEach(([level, err], rank) => {
@@ -72,7 +76,7 @@ export async function fetchLeaderboard() {
                 completed.push({
                     rank: rank + 1,
                     level: level.name,
-                    score: score(rank + 1, 100, level.percentToQualify),
+                    score: score(rank + 1, 100, level.percentToQualify, totalLevels),
                     link: record.link,
                 });
                 return;
@@ -82,7 +86,7 @@ export async function fetchLeaderboard() {
                 rank: rank + 1,
                 level: level.name,
                 percent: record.percent,
-                score: score(rank + 1, record.percent, level.percentToQualify),
+                score: score(rank + 1, record.percent, level.percentToQualify, totalLevels),
                 link: record.link,
             });
         });
