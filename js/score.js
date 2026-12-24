@@ -12,7 +12,11 @@ const scale = 3;
  * @returns {Number}
  */
 export function score(rank, percent, _minPercent, totalLevels = 35) {
-    const count = Math.max(1, Number(totalLevels) || 0);
+    const count = Number(totalLevels);
+    if (!Number.isFinite(count) || count <= 0) {
+        return 0;
+    }
+
     if (percent !== 100 || rank < 1 || rank > count) {
         return 0;
     }
