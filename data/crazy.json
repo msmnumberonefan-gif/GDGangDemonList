@@ -10,7 +10,7 @@
   "difficulty": "hard",
   "records": [
     { "user": "Zabliss", "link": "", "percent": 100, "hz": 280 },   
-    { "user": "Misho", "link":"", "percent": 100,"hz":120 },
+    { "user": "Misho", "link":"", "percent": 100,"hz":180 },
     { "user": "Insotrix", "link":"", "percent": 100,"hz":240 }
   ]
 }
