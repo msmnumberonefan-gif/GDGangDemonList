@@ -1,0 +1,14 @@
+{
+  "id": 2891681,
+  "name": "Water Temple",
+  "author": "Michigun",
+  "creators": ["Michigun"],
+  "verifier": "Michigun",
+  "verification": "https://www.youtube.com/watch?v=BJYmWunM2qQ",
+  "percentToQualify": 75,
+  "password": "Free to Copy",
+  "difficulty": "hard",
+  "records": [
+    {"user": "foxyvr545", "link":"","precent":100,"hz":60 }
+  ]
+} 
