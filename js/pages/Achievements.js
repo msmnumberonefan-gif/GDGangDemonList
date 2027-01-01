@@ -62,7 +62,7 @@ export default {
                         </option>
                     </select>
                 </div>
-                <div class="level" v-if="current" style="align-items: flex-start; gap: 0.75rem;">
+                <div class="level" v-if="current" style="align-items: flex-start; gap: 0.9rem; max-width: 46rem;">
                     <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
                         <h1 style="margin: 0; white-space: nowrap;">{{ current.level }} — {{ current.run }}</h1>
                         <img
@@ -73,13 +73,18 @@ export default {
                         />
                     </div>
                     <p class="type-label-lg" style="margin: 0;">Achieved by {{ current.player }}</p>
+
                     <iframe
                         v-if="youtubeEmbed(current.verification || current.proof)"
                         class="video"
                         :src="youtubeEmbed(current.verification || current.proof)"
                         frameborder="0"
                     ></iframe>
-                    <div v-else-if="current.verification || current.proof" style="margin: 0.5rem 0 0.25rem;">
+
+                    <div
+                        v-else-if="current.verification || current.proof"
+                        style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 0.25rem 0;"
+                    >
                         <a
                             class="btn type-label-lg"
                             :href="current.verification || current.proof"
@@ -89,11 +94,27 @@ export default {
                         >
                             Watch Proof Video
                         </a>
+                        <button
+                            class="btn type-label-lg"
+                            @click="copyProof(current.verification || current.proof)"
+                            style="padding: 0.65rem 1rem; border-radius: 0.5rem; opacity: 0.9;"
+                        >
+                            {{ copied ? 'Copied Link' : 'Copy Proof Link' }}
+                        </button>
                     </div>
-                    <ul class="stats" style="justify-content: flex-start; text-align: left; gap: 2rem; margin-top: 0.75rem;">
+
+                    <ul class="stats" style="justify-content: flex-start; text-align: left; gap: 2.25rem; margin-top: 0.25rem;">
+                        <li>
+                            <div class="type-title-sm">Rank</div>
+                            <p class="type-body">#{{ selected + 1 }}</p>
+                        </li>
                         <li>
                             <div class="type-title-sm">Run</div>
                             <p class="type-body">{{ current.run }}</p>
+                        </li>
+                        <li v-if="current.difficulty">
+                            <div class="type-title-sm">Difficulty</div>
+                            <p class="type-body" style="text-transform: capitalize;">{{ current.difficulty }}</p>
                         </li>
                         <li v-if="current.id">
                             <div class="type-title-sm">ID</div>
@@ -104,14 +125,22 @@ export default {
                             <p class="type-body">{{ current.date }}</p>
                         </li>
                     </ul>
-                    <p v-if="current.note" class="type-body" style="margin: 0;">{{ current.note }}</p>
+
+                    <div
+                        style="width: 100%; padding: 1rem 1.15rem; border-radius: 0.65rem; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03);"
+                    >
+                        <div class="type-title-sm" style="margin-bottom: 0.35rem;">Submission Notes</div>
+                        <p class="type-body" style="margin: 0; opacity: 0.9;">
+                            {{ current.note || 'No extra notes provided. Proof is linked above for editor review.' }}
+                        </p>
+                    </div>
                 </div>
                 <div v-else class="level" style="height: 100%; justify-content: center; align-items: center;">
                     <p>(ノಠ益ಠ)ノ彡┻━┻</p>
                 </div>
             </div>
-            <div class="meta-container">
-                <div class="meta">
+            <div class="meta-container" style="min-width: 0;">
+                <div class="meta" style="overflow-wrap: break-word; word-break: break-word;">
                     <div class="errors" v-show="errors.length > 0">
                         <p class="error" v-for="error of errors">{{ error }}</p>
                     </div>
@@ -142,6 +171,7 @@ export default {
         selected: 0,
         loading: true,
         errors: [],
+        copied: false,
         roleIconMap,
         store,
     }),
@@ -183,6 +213,18 @@ export default {
                 return embed(url);
             }
             return '';
+        },
+        async copyProof(url) {
+            if (!url || !navigator.clipboard) return;
+            try {
+                await navigator.clipboard.writeText(url);
+                this.copied = true;
+                setTimeout(() => {
+                    this.copied = false;
+                }, 1500);
+            } catch {
+                // Ignore clipboard permission errors
+            }
         },
     },
 };
