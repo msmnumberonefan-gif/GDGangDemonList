@@ -46,6 +46,17 @@ export async function fetchEditors() {
     }
 }
 
+export async function fetchAchievements() {
+    try {
+        const res = await fetch(`${dir}/_achievements.json`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return Array.isArray(data) ? data : null;
+    } catch {
+        return null;
+    }
+}
+
 export async function fetchLeaderboard() {
     const list = await fetchList();
     if (!Array.isArray(list)) {
