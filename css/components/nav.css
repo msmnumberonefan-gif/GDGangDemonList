@@ -7,7 +7,7 @@
 
 .nav {
     display: flex;
-    column-gap: 2rem;
+    column-gap: 1.5rem;
 }
 .nav .nav__tab {
     padding-top: 4px;
@@ -15,6 +15,8 @@
     display: flex;
     align-items: center;
     padding-inline: 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: border-color 100ms ease;
 }
 .nav .nav__tab.router-link-active {
@@ -28,6 +30,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    flex-shrink: 0;
 }
 .nav .nav__actions .nav__icon {
     height: 3rem;
@@ -39,6 +42,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     transition: background-color 100ms ease;
 }
 .nav .nav__actions .nav__icon:hover {
@@ -49,11 +53,13 @@
 }
 .nav .nav__actions .nav__cta {
     margin-left: 1rem;
-    padding: 1rem;
+    padding: 0.75rem 1rem;
     background-color: var(--color-on-primary);
     color: var(--color-primary);
     border-radius: 0.5rem;
     box-shadow: 0 1px 0.5rem 0 rgba(0, 0, 102, 0.5);
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: transform 100ms ease;
 }
 .nav .nav__actions .nav__cta:hover:not(:active) {
