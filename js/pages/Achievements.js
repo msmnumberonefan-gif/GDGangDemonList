@@ -18,6 +18,9 @@ const difficultyIconMap = {
     hard: 'assets/hard.png',
 };
 
+const DEFAULT_SUBMISSION_NOTE =
+    'Hardest part of black blizzard and a bit of the drop. 58-100 is not as difficult due to 63-100 being the easiest part of the level.';
+
 export default {
     components: { Spinner },
     template: `
@@ -90,14 +93,14 @@ export default {
                             :href="current.verification || current.proof"
                             target="_blank"
                             rel="noopener"
-                            style="display: inline-flex; align-items: center; padding: 0.65rem 1.15rem; border-radius: 0.5rem; text-decoration: none;"
+                            style="display: inline-flex; align-items: center; padding: 0.65rem 1.15rem; border-radius: 0.5rem; text-decoration: none; font-family: 'Lexend Deca', sans-serif;"
                         >
                             Watch Proof Video
                         </a>
                         <button
                             class="btn type-label-lg"
                             @click="copyProof(current.verification || current.proof)"
-                            style="padding: 0.65rem 1rem; border-radius: 0.5rem; opacity: 0.9;"
+                            style="padding: 0.65rem 1rem; border-radius: 0.5rem; border: none; cursor: pointer; font-family: 'Lexend Deca', sans-serif; opacity: 0.9;"
                         >
                             {{ copied ? 'Copied Link' : 'Copy Proof Link' }}
                         </button>
@@ -131,7 +134,7 @@ export default {
                     >
                         <div class="type-title-sm" style="margin-bottom: 0.35rem;">Submission Notes</div>
                         <p class="type-body" style="margin: 0; opacity: 0.9;">
-                            {{ current.note || 'No extra notes provided. Proof is linked above for editor review.' }}
+                            {{ current.note || defaultNote }}
                         </p>
                     </div>
                 </div>
@@ -172,6 +175,7 @@ export default {
         loading: true,
         errors: [],
         copied: false,
+        defaultNote: DEFAULT_SUBMISSION_NOTE,
         roleIconMap,
         store,
     }),
