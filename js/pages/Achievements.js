@@ -62,48 +62,49 @@ export default {
                         </option>
                     </select>
                 </div>
-                <div class="level" v-if="current">
-                    <h1 style="display: inline-flex; align-items: center; gap: 0.35em;">
-                        <span>{{ current.level }} — {{ current.run }}</span>
+                <div class="level" v-if="current" style="align-items: flex-start; gap: 0.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                        <h1 style="margin: 0; white-space: nowrap;">{{ current.level }} — {{ current.run }}</h1>
                         <img
                             v-if="difficultyIcon(current, selected + 1)"
                             :src="difficultyIcon(current, selected + 1)"
                             :alt="current.difficulty || 'demon difficulty'"
-                            style="width: 1em; height: 1em; object-fit: contain;"
+                            style="width: 2.25rem; height: 2.25rem; object-fit: contain; flex-shrink: 0;"
                         />
-                    </h1>
-                    <p class="type-label-lg">Achieved by {{ current.player }}</p>
+                    </div>
+                    <p class="type-label-lg" style="margin: 0;">Achieved by {{ current.player }}</p>
                     <iframe
                         v-if="youtubeEmbed(current.verification || current.proof)"
                         class="video"
                         :src="youtubeEmbed(current.verification || current.proof)"
                         frameborder="0"
                     ></iframe>
-                    <div v-else-if="current.verification || current.proof" style="margin: 12px 0;">
+                    <div v-else-if="current.verification || current.proof" style="margin: 0.5rem 0 0.25rem;">
                         <a
-                            class="btn"
+                            class="btn type-label-lg"
                             :href="current.verification || current.proof"
                             target="_blank"
                             rel="noopener"
+                            style="display: inline-flex; align-items: center; padding: 0.65rem 1.15rem; border-radius: 0.5rem; text-decoration: none;"
                         >
                             Watch Proof Video
                         </a>
                     </div>
-                    <ul class="stats">
+                    <ul class="stats" style="justify-content: flex-start; text-align: left; gap: 2rem; margin-top: 0.75rem;">
                         <li>
                             <div class="type-title-sm">Run</div>
-                            <p>{{ current.run }}</p>
+                            <p class="type-body">{{ current.run }}</p>
                         </li>
                         <li v-if="current.id">
                             <div class="type-title-sm">ID</div>
-                            <p>{{ current.id }}</p>
+                            <p class="type-body">{{ current.id }}</p>
                         </li>
                         <li v-if="current.date">
                             <div class="type-title-sm">Date</div>
-                            <p>{{ current.date }}</p>
+                            <p class="type-body">{{ current.date }}</p>
                         </li>
                     </ul>
-                    <p v-if="current.note">{{ current.note }}</p>
+                    <p v-if="current.note" class="type-body" style="margin: 0;">{{ current.note }}</p>
                 </div>
                 <div v-else class="level" style="height: 100%; justify-content: center; align-items: center;">
                     <p>(ノಠ益ಠ)ノ彡┻━┻</p>
